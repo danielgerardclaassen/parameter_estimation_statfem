@@ -1,0 +1,85 @@
+DGP_OBS_CONFIG = {
+    "random_seed": 41,
+    "space": {
+        "n_x_cells": 64,
+        "x_left": 0.0,
+        "x_right": 1.0,
+    },
+    "time": {
+        "t_left": 0.0,
+        "t_right": 0.5,
+        "n_t_cells": 50,
+    },
+    "dgp_params": {
+        "alpha": 1.0,
+        "beta": 8.0,
+        "gamma": 1.0,
+    },
+    "obs_params": {
+        "sigma_n": 0.005,
+        "n_spatial_points": 5,
+        "n_temporal_points": 48
+    },
+    "output_path": "heat_equation_data.npz"
+}
+
+{
+    "metadata": {
+        "info_tag": "joint config file that unifies the predictive models used across the suite of files"
+    },
+    "predictive_parameters": {
+        "random_seed": 41,
+        "output_paths": {
+            "benchmark": "affine_mcmc_benchmark_heat.npz",
+            "smc_smc": "smc_smc_heat.npz",
+            "ukf_ekf": "ukf_ekf_heat.npz"
+        },
+        "model_parameters": {
+            "space": {
+                "n_x_cells": 64,
+                "x_left": 0.0,
+                "x_right": 1.0
+            },
+            "time": {
+                "n_t_cells": 50,
+                "t_left": 0.0,
+                "t_right": 0.5
+            },
+            "priors": {
+                "alpha": {
+                    "loc": -0.2,
+                    "scale": 1.5
+                },
+                "gamma": {
+                    "loc": 0.3,
+                    "scale": 1.5
+                },
+                "rho": {
+                    "loc": -1.0,
+                    "scale": 1.0
+                },
+                "ell": {
+                    "loc": -1.0,
+                    "scale": 1.0
+                },
+                "sigma": {
+                    "loc": -4.5,
+                    "scale": 1.0
+                }
+            }
+        },
+        "benchmark_sampler_settings": {
+            "guidance": "Use 24 walkers for 8000 steps for good results.",
+            "nwalkers": 24,
+            "nsteps": 8000
+        },
+        "smc_smc_sampler_settings": {
+            "n_theta_particles": 250,
+            "n_u_particles": 1000,
+            "ess_threshold": 0.5
+        },
+        "ukf_ekf_sampler_settings": {
+            "lambda_threshold": 10e-2
+        }
+    }
+}

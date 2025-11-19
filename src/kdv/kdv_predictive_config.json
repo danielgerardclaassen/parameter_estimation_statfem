@@ -1,0 +1,50 @@
+{
+    "predictive_parameters": {
+        "model_parameters": {
+            "space": {
+                "n_x_cells": 200,
+                "x_left": 0.0,
+                "x_right": 20.0
+            },
+            "time": {
+                "t_start": 0.0,
+                "t_end": 20.0,
+                "t_end_comment": "20.0",
+                "n_t_cells": 800
+            },
+            "priors": {
+                "alpha": {
+                    "loc": 0.4,
+                    "scale": 1.0
+                },
+                "beta": {
+                    "loc": -2.5,
+                    "scale": 1.0
+                },
+                "rho": {
+                    "loc": -2,
+                    "scale": 1.0
+                },
+                "ell": {
+                    "loc": 0.4,
+                    "scale": 0.3
+                },
+                "sigma": {
+                    "loc": -3.0,
+                    "scale": 2.0
+                }
+            }
+        },
+        "ukf_ekf_sampler_settings": {
+            "lambda_threshold": 0.001,
+            "inflation_factor": 1.001,
+            "initial_eta": 0.05,
+            "final_eta": 1.0,
+            "annealing_steps": 600
+        },
+        "output_paths": {
+            "ukf_ekf": "kdv_ukf_ekf_results.npz"
+        },
+        "random_seed": 41
+    }
+}
